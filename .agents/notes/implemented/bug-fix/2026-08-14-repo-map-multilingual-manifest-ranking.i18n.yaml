@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/bug-fix/2026-08-14-repo-map-multilingual-manifest-ranking.md
+2026-08-14-repo-map-multilingual-manifest-ranking.md: e7e892a0f5cd927230a9638bf1cd05b23768ef2a
+2026-08-14-repo-map-multilingual-manifest-ranking.zh.md: 0d5519ab1b6fa031288e54a65a1cb01934e52b54

@@ -1463,6 +1463,32 @@ export interface Config {
 
 来源：[`packages/guard/repeat-tool-reminder/src/index.ts:28`](../packages/guard/repeat-tool-reminder/src/index.ts)
 
+<a id="deepseek-aidsh-repo-map"></a>
+
+## `@deepseek-ai/dsh-repo-map`
+
+需要：`tokenMeter`
+
+```ts config-catalog
+/** User-facing workspace-map configuration. */
+export interface Config {
+  /** Mount the plugin; false leaves the workspace map disabled. */
+  enabled?: boolean
+  /** Heuristic token budget for the complete injected map message. */
+  maxTokens?: number
+  /** Ripgrep `-g '!<glob>'` exclusions on top of ripgrep's default ignore rules. */
+  exclude?: string[]
+  /** Include hidden files and directories (ignore rules still apply). */
+  includeHidden?: boolean
+  /** Deadline for one file-listing spawn in milliseconds. */
+  spawnTimeoutMs?: number
+  /** Cap in bytes on the complete raw `rg --files` stdout. */
+  rawOutputMaxBytes?: number
+}
+```
+
+来源：[`packages/context/repo-map/src/config.ts:16`](../packages/context/repo-map/src/config.ts)
+
 <a id="deepseek-aidsh-sandbox-local"></a>
 
 ## `@deepseek-ai/dsh-sandbox-local`

@@ -1,0 +1,42 @@
+# Keyless real-Loader composition for the repo-map workspace snapshot: one
+# seeded workspace, one replay-served turn, and the injected map pinned in the
+# persisted log. The spine stays hermetic (no workspace instructions, no
+# skills, no bash tools); repo-map supplies the only workspace-derived context.
+
+- id: persistence
+  name: '@deepseek-ai/dsh-session-persistence-jsonl'
+  config:
+    root: './.sessions'
+    compression: none
+
+- id: replay
+  name: '@deepseek-ai/dsh-llm-replay'
+  config:
+    file: !!js process.env.DSH_SNAPSHOT_FILE
+    overrideFile: !!js process.env.DSH_SNAPSHOT_OVERRIDE
+
+- id: subprocess-local
+  name: '@deepseek-ai/dsh-subprocess-local'
+
+- id: token-meter
+  name: '@deepseek-ai/dsh-token-meter'
+
+- id: repo-map
+  name: '@deepseek-ai/dsh-repo-map'
+  config:
+    maxTokens: 300
+
+- id: agent
+  name: '@deepseek-ai/dsh-agent-spine-demo'
+  config:
+    agents: []
+    workspaceContext: false
+    skills:
+      enabled: false
+    toolBash: false
+    toolJobs: false
+    goals: false
+
+# Create the root agent before the headless driver sends its fixture turn.
+- id: repo-map-agent
+  name: './tests/fixtures/repo-map-agent.ts'
